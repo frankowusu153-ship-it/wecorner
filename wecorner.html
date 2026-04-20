@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>We Corner — Student Marketplace & Business Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0D1B2A;
+  --navy2:#152338;
+  --yellow:#FFD60A;
+  --yellow2:#FFC300;
+  --white:#FAFAF8;
+  --off:#F0EDE6;
+  --muted:#8A95A3;
+  --card:#1A2B3C;
+  --green:#2ECC71;
+  --red:#E74C3C;
+  --blue:#3498DB;
+  --orange:#FF6B35;
+  --purple:#9B59B6;
+  --border:rgba(255,255,255,.08);
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:3px}
+
+/* ═══════ NAV ═══════ */
+nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(13,27,42,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-size:1.55rem;font-weight:800;
+  color:var(--white);cursor:pointer;
+  display:flex;align-items:center;gap:.4rem;
+}
+.nav-logo .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--yellow);display:inline-block;
+}
+.nav-center{display:flex;gap:.25rem}
+.nav-btn{
+  background:none;border:none;
+  color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.88rem;font-weight:500;
+  padding:.5rem 1rem;border-radius:8px;
+  cursor:pointer;transition:all .2s;
+}
+.nav-btn:hover,.nav-btn.active{color:var(--white);background:rgba(255,255,255,.07)}
+.nav-btn.active{color:var(--yellow)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-search{
+  display:flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  border-radius:10px;padding:.45rem .9rem;
+  transition:border-color .2s;
+}
+.nav-search:focus-within{border-color:rgba(255,214,10,.4)}
+.nav-search input{
+  background:none;border:none;outline:none;
+  color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.85rem;width:180px;
+}
+.nav-search input::placeholder{color:var(--muted)}
+.cart-icon-btn{
+  position:relative;background:rgba(255,255,255,.06);
+  border:1px solid var(--border);border-radius:10px;
+  padding:.5rem .75rem;cursor:pointer;
+  font-size:1.1rem;transition:all .2s;color:var(--white);
+}
+.cart-icon-btn:hover{background:rgba(255,214,10,.12);border-color:rgba(255,214,10,.4)}
+.cart-badge{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--yellow);color:var(--navy);
+  border-radius:50%;width:18px;height:18px;
+  font-size:.65rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+.btn-post{
+  background:var(--yellow);color:var(--navy);
+  border:none;border-radius:10px;
+  padding:.55rem 1.2rem;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:all .2s;
+}
+.btn-post:hover{background:var(--yellow2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,214,10,.3)}
+
+/* ═══════ HERO ═══════ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:5rem 3rem 4rem;
+  min-height:88vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4rem;
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 70% 20%,rgba(255,214,10,.08) 0%,transparent 55%),
+    radial-gradient(ellipse at 10% 80%,rgba(52,152,219,.08) 0%,transparent 50%);
+}
+.hero-grid-lines{
+  position:absolute;inset:0;pointer-events:none;opacity:.04;
+  background-image:
+    linear-gradient(var(--white) 1px,transparent 1px),
+    linear-gradient(90deg,var(--white) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,214,10,.12);border:1px solid rgba(255,214,10,.3);
+  border-radius:2rem;padding:.35rem 1rem;
+  font-size:.75rem;font-weight:600;color:var(--yellow);
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:1.6rem;
+  animation:fadeUp .7s ease both;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(3rem,6vw,5.2rem);
+  font-weight:800;line-height:1.02;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero h1 .hl{
+  color:var(--yellow);
+  position:relative;display:inline-block;
+}
+.hero h1 .hl::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;
+  background:var(--yellow);border-radius:2px;
+}
+.hero-sub{
+  margin-top:1.4rem;font-size:1.05rem;line-height:1.75;
+  color:rgba(250,250,248,.6);max-width:460px;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-actions{
+  margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .7s .3s ease both;
+}
+.btn-hero-main{
+  background:var(--yellow);color:var(--navy);
+  border:none;border-radius:12px;
+  padding:.9rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  transition:all .22s;display:flex;align-items:center;gap:.5rem;
+}
+.btn-hero-main:hover{background:var(--yellow2);transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,214,10,.35)}
+.btn-hero-ghost{
+  background:rgba(255,255,255,.05);color:var(--white);
+  border:1.5px solid var(--border);border-radius:12px;
+  padding:.9rem 2rem;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1rem;font-weight:600;cursor:pointer;
+  transition:all .22s;
+}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:2.8rem;
+  animation:fadeUp .7s .4s ease both;
+}
+.hero-stat .num{
+  font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--yellow);
+}
+.hero-stat .lbl{font-size:.78rem;color:var(--muted);margin-top:.1rem}
+
+/* Hero right: floating cards */
+.hero-right{
+  position:relative;height:480px;
+  animation:fadeUp .7s .15s ease both;
+}
+.hcard{
+  position:absolute;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--r);
+  padding:1.1rem 1.3rem;box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.hcard.c1{top:0;left:0;right:60px;animation:floatA 6s ease-in-out infinite}
+.hcard.c2{bottom:40px;right:0;left:40px;animation:floatB 7s ease-in-out infinite .5s}
+.hcard.c3{top:50%;left:30%;transform:translateY(-50%);animation:floatA 5s ease-in-out infinite 1s}
+.hcard-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.hcard-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white)}
+.hcard-price{font-size:1.1rem;font-weight:700;color:var(--yellow);margin-top:.3rem}
+.hcard-badge{
+  display:inline-block;margin-top:.5rem;
+  font-size:.7rem;font-weight:600;padding:.2rem .6rem;
+  border-radius:6px;
+}
+.badge-green{background:rgba(46,204,113,.15);color:var(--green)}
+.badge-blue{background:rgba(52,152,219,.15);color:var(--blue)}
+.badge-orange{background:rgba(255,107,53,.15);color:var(--orange)}
+.badge-yellow{background:rgba(255,214,10,.15);color:var(--yellow)}
+.hcard-avatar-row{display:flex;gap:.4rem;align-items:center;margin-top:.6rem}
+.havatar{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;border:2px solid var(--navy2);
+}
+.hcard-meta{font-size:.75rem;color:var(--muted)}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══════ SECTION WRAPPER ═══════ */
+.section{padding:5rem 3rem}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.section-head h2{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;color:var(--white);
+}
+.section-head h2 span{color:var(--yellow)}
+.section-head p{color:var(--muted);font-size:.9rem;margin-top:.3rem;max-width:400px}
+.see-all{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--white);border-radius:8px;padding:.45rem 1rem;
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:all .2s;white-space:nowrap;
+}
+.see-all:hover{background:rgba(255,214,10,.1);border-color:rgba(255,214,10,.3);color:var(--yellow)}
+
+/* ═══════ CATEGORY PILLS ═══════ */
+.cat-strip{padding:0 3rem 2rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.cat-pill{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--muted);border-radius:2rem;
+  padding:.45rem 1.1rem;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+  display:flex;align-items:center;gap:.35rem;
+}
+.cat-pill:hover,.cat-pill.active{
+  background:rgba(255,214,10,.12);
+  border-color:rgba(255,214,10,.35);color:var(--yellow);
+}
+
+/* ═══════ PRODUCT GRID ═══════ */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:1.25rem;
+}
+.product-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+  cursor:pointer;
+}
+.product-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5);border-color:rgba(255,214,10,.2)}
+.pc-img{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;font-size:3.5rem;
+}
+.pc-img .pc-cat-badge{
+  position:absolute;top:10px;left:10px;
+  border-radius:6px;padding:.22rem .6rem;
+  font-size:.67rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+}
+.pc-img .pc-wishlist{
+  position:absolute;top:10px;right:10px;
+  background:rgba(13,27,42,.7);border:none;border-radius:8px;
+  width:30px;height:30px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;transition:all .2s;
+}
+.pc-img .pc-wishlist:hover{background:rgba(231,76,60,.2);transform:scale(1.1)}
+.pc-body{padding:1rem 1.1rem 1.2rem}
+.pc-seller{
+  display:flex;align-items:center;gap:.4rem;
+  margin-bottom:.5rem;
+}
+.pc-seller .seller-dot{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.65rem;flex-shrink:0;
+}
+.pc-seller span{font-size:.75rem;color:var(--muted)}
+.pc-seller .verified{color:var(--green);font-size:.7rem;margin-left:.2rem}
+.pc-name{font-family:'Syne',sans-serif;font-size:.98rem;font-weight:700;color:var(--white);line-height:1.3}
+.pc-desc{font-size:.78rem;color:var(--muted);margin-top:.3rem;line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.85rem}
+.pc-price{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:var(--yellow)}
+.pc-price .old{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-left:.3rem;font-family:'Plus Jakarta Sans',sans-serif;font-weight:400}
+.add-to-cart{
+  background:var(--yellow);color:var(--navy);border:none;
+  border-radius:8px;padding:.4rem .85rem;
+  font-size:.78rem;font-weight:700;cursor:pointer;
+  transition:all .2s;
+}
+.add-to-cart:hover{background:var(--yellow2);transform:scale(1.04)}
+
+/* ═══════ BUSINESS GRID ═══════ */
+.biz-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:1.25rem;
+}
+.biz-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  cursor:pointer;
+}
+.biz-card:hover{transform:translateY(-4px);box-shadow:0 16px 46px rgba(0,0,0,.45);border-color:rgba(255,214,10,.2)}
+.biz-cover{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative}
+.biz-logo{
+  position:absolute;bottom:-20px;left:1.2rem;
+  width:44px;height:44px;border-radius:10px;
+  border:3px solid var(--card);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.biz-body{padding:1.6rem 1.2rem 1.2rem}
+.biz-name{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--white)}
+.biz-handle{font-size:.75rem;color:var(--yellow);margin-top:.15rem}
+.biz-desc{font-size:.8rem;color:var(--muted);margin-top:.5rem;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.biz-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.75rem}
+.biz-tag{
+  font-size:.68rem;font-weight:600;padding:.18rem .55rem;
+  border-radius:5px;background:rgba(255,255,255,.06);color:var(--muted);
+}
+.biz-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.9rem 1.2rem;border-top:1px solid var(--border);
+}
+.biz-stats{display:flex;gap:1.2rem}
+.biz-stat{font-size:.75rem;color:var(--muted)}
+.biz-stat strong{color:var(--white);font-weight:600;display:block}
+.follow-btn{
+  background:rgba(255,214,10,.1);color:var(--yellow);
+  border:1px solid rgba(255,214,10,.25);border-radius:8px;
+  padding:.38rem .85rem;font-size:.78rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.follow-btn:hover{background:var(--yellow);color:var(--navy)}
+
+/* ═══════ PROMO BANNER ═══════ */
+.promo-strip{
+  margin:0 3rem 4rem;
+  background:linear-gradient(135deg,rgba(255,214,10,.12) 0%,rgba(255,107,53,.08) 100%);
+  border:1px solid rgba(255,214,10,.2);
+  border-radius:20px;padding:2rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.promo-strip::before{
+  content:'🎓';position:absolute;right:2rem;top:50%;transform:translateY(-50%);
+  font-size:6rem;opacity:.1;
+}
+.promo-text h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--white)}
+.promo-text p{color:var(--muted);font-size:.88rem;margin-top:.3rem}
+.promo-text span{color:var(--yellow);font-weight:600}
+.btn-promo{
+  background:var(--yellow);color:var(--navy);
+  border:none;border-radius:10px;padding:.75rem 1.8rem;
+  font-size:.92rem;font-weight:700;cursor:pointer;
+  transition:all .2s;white-space:nowrap;flex-shrink:0;
+}
+.btn-promo:hover{background:var(--yellow2);transform:translateY(-1px)}
+
+/* ═══════ CART SIDEBAR ═══════ */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  z-index:300;opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.cart-sidebar{
+  position:fixed;top:0;right:0;bottom:0;width:420px;max-width:96vw;
+  background:var(--navy2);border-left:1px solid var(--border);
+  z-index:301;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.cart-sidebar.open{transform:translateX(0)}
+.cs-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 1.8rem;border-bottom:1px solid var(--border);
+}
+.cs-head h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800}
+.cs-close{
+  background:rgba(255,255,255,.06);border:none;color:var(--muted);
+  border-radius:8px;width:34px;height:34px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+  transition:all .2s;
+}
+.cs-close:hover{background:rgba(231,76,60,.15);color:var(--red)}
+.cs-body{flex:1;overflow-y:auto;padding:1.2rem 1.8rem}
+.cs-empty{text-align:center;padding:3rem 0;color:var(--muted)}
+.cs-empty .ce-icon{font-size:3rem;margin-bottom:1rem}
+.cs-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:.9rem 0;border-bottom:1px solid var(--border);
+  animation:fadeUp .3s ease both;
+}
+.cs-item-thumb{
+  width:54px;height:54px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+}
+.cs-item-info{flex:1}
+.cs-item-info h4{font-size:.9rem;font-weight:600;color:var(--white)}
+.cs-item-info span{font-size:.75rem;color:var(--muted)}
+.cs-item-right{display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.cs-price{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;color:var(--yellow)}
+.qty-row{display:flex;align-items:center;gap:.5rem}
+.qty-b{
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--white);border-radius:6px;width:24px;height:24px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;transition:all .15s;
+}
+.qty-b:hover{background:rgba(255,214,10,.15);border-color:rgba(255,214,10,.3)}
+.qty-n{font-size:.85rem;font-weight:600;min-width:1.2rem;text-align:center}
+.cs-foot{padding:1.4rem 1.8rem;border-top:1px solid var(--border)}
+.cs-total{display:flex;justify-content:space-between;margin-bottom:1rem}
+.cs-total span:first-child{color:var(--muted);font-size:.9rem}
+.cs-total span:last-child{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--white)}
+.checkout-btn{
+  width:100%;padding:1rem;background:var(--yellow);color:var(--navy);
+  border:none;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.checkout-btn:hover{background:var(--yellow2);transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,214,10,.3)}
+
+/* ═══════ TOAST ═══════ */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(60px);
+  background:var(--yellow);color:var(--navy);
+  padding:.7rem 1.5rem;border-radius:2rem;font-size:.88rem;font-weight:700;
+  z-index:400;opacity:0;pointer-events:none;
+  transition:all .3s cubic-bezier(.16,1,.3,1);white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ═══════ MODAL: POST LISTING ═══════ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.75);
+  z-index:400;display:none;align-items:center;justify-content:center;
+  padding:1rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--navy2);border:1px solid var(--border);
+  border-radius:20px;width:100%;max-width:560px;
+  max-height:90vh;overflow-y:auto;
+  animation:fadeUp .3s ease both;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem 1.8rem;border-bottom:1px solid var(--border);position:sticky;top:0;
+  background:var(--navy2);z-index:1;
+}
+.modal-head h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800}
+.modal-body{padding:1.6rem 1.8rem;display:flex;flex-direction:column;gap:1.1rem}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:.4rem;letter-spacing:.05em;text-transform:uppercase}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:10px;
+  padding:.7rem .9rem;color:var(--white);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;
+  outline:none;transition:border-color .2s;resize:none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{border-color:rgba(255,214,10,.5)}
+.form-group select option{background:var(--navy2)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.listing-type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ltype-btn{
+  background:rgba(255,255,255,.04);border:1.5px solid var(--border);
+  border-radius:10px;padding:.8rem;text-align:center;cursor:pointer;
+  transition:all .2s;
+}
+.ltype-btn.selected{background:rgba(255,214,10,.1);border-color:rgba(255,214,10,.4)}
+.ltype-btn .lt-icon{font-size:1.5rem;display:block;margin-bottom:.3rem}
+.ltype-btn span{font-size:.8rem;font-weight:600;color:var(--muted)}
+.ltype-btn.selected span{color:var(--yellow)}
+.modal-foot{
+  padding:1.2rem 1.8rem;border-top:1px solid var(--border);
+  display:flex;gap:.8rem;justify-content:flex-end;
+}
+.btn-cancel{
+  background:rgba(255,255,255,.05);color:var(--muted);
+  border:1px solid var(--border);border-radius:10px;
+  padding:.65rem 1.4rem;font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-cancel:hover{background:rgba(255,255,255,.08);color:var(--white)}
+.btn-submit{
+  background:var(--yellow);color:var(--navy);
+  border:none;border-radius:10px;
+  padding:.65rem 1.8rem;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:all .2s;
+}
+.btn-submit:hover{background:var(--yellow2);box-shadow:0 6px 20px rgba(255,214,10,.3)}
+
+/* ═══════ TABS ═══════ */
+.tab-bar{
+  display:flex;gap:.4rem;margin-bottom:2rem;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:12px;padding:.3rem;width:fit-content;
+}
+.tab-btn{
+  background:none;border:none;color:var(--muted);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.85rem;font-weight:600;
+  padding:.5rem 1.1rem;border-radius:9px;cursor:pointer;transition:all .2s;
+}
+.tab-btn.active{background:rgba(255,214,10,.12);color:var(--yellow)}
+
+/* ═══════ FEATURED SECTION (diagonal) ═══════ */
+.featured-band{
+  background:linear-gradient(170deg,var(--navy2) 0%,rgba(21,35,56,.5) 100%);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:4rem 3rem;margin:0;
+}
+
+/* ═══════ FOOTER ═══════ */
+.site-footer{
+  background:rgba(0,0,0,.3);border-top:1px solid var(--border);
+  padding:3rem;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+}
+.footer-brand .fb-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--white);display:flex;align-items:center;gap:.35rem}
+.footer-brand p{font-size:.85rem;color:var(--muted);margin-top:.8rem;line-height:1.7;max-width:260px}
+.footer-col h4{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1rem}
+.footer-col a{display:block;font-size:.85rem;color:rgba(250,250,248,.5);margin-bottom:.55rem;cursor:pointer;transition:color .2s;text-decoration:none}
+.footer-col a:hover{color:var(--yellow)}
+.footer-bottom{padding:1.5rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.footer-bottom p{font-size:.8rem;color:var(--muted)}
+
+/* ═══════ ABOUT PAGE ═══════ */
+.about-hero{
+  padding:6rem 3rem;text-align:center;position:relative;overflow:hidden;
+}
+.about-hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,214,10,.1) 0%,transparent 60%);
+}
+.about-hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2.5rem,5vw,4rem);font-weight:800;
+  position:relative;
+}
+.about-hero p{color:rgba(250,250,248,.6);font-size:1.05rem;line-height:1.8;max-width:580px;margin:1.2rem auto 0;position:relative}
+.mission-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;padding:0 3rem 5rem;
+}
+.mission-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:2rem 1.6rem;
+  transition:transform .3s;
+}
+.mission-card:hover{transform:translateY(-4px)}
+.mc-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.mission-card h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.6rem}
+.mission-card p{font-size:.85rem;color:var(--muted);line-height:1.7}
+.team-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.25rem;padding:0 3rem 5rem;
+}
+.team-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:1.5rem 1.2rem;text-align:center;
+  transition:transform .3s;
+}
+.team-card:hover{transform:translateY(-4px)}
+.tc-avatar{
+  width:64px;height:64px;border-radius:50%;margin:0 auto .8rem;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+}
+.tc-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700}
+.tc-role{font-size:.75rem;color:var(--yellow);margin-top:.2rem}
+.tc-school{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:980px){
+  nav{padding:1rem 1.5rem}
+  .nav-center{display:none}
+  .nav-search{display:none}
+  .hero{grid-template-columns:1fr;padding:3rem 1.5rem;min-height:auto;gap:2rem}
+  .hero-right{display:none}
+  .section{padding:3rem 1.5rem}
+  .cat-strip{padding:0 1.5rem 1.5rem}
+  .promo-strip{margin:0 1.5rem 3rem;padding:1.5rem}
+  .site-footer{grid-template-columns:1fr 1fr;padding:2rem 1.5rem}
+  .footer-bottom{padding:1rem 1.5rem}
+  .mission-grid{grid-template-columns:1fr;padding:0 1.5rem 3rem}
+  .team-grid{grid-template-columns:1fr 1fr;padding:0 1.5rem 3rem}
+  .about-hero{padding:4rem 1.5rem}
+}
+@media(max-width:600px){
+  .product-grid{grid-template-columns:1fr 1fr}
+  .biz-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .site-footer{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:420px){
+  .product-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    We Corner <div class="dot"></div>
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" id="nav-shop" onclick="showPage('shop')">Marketplace</button>
+    <button class="nav-btn" id="nav-biz" onclick="showPage('biz')">Businesses</button>
+    <button class="nav-btn" id="nav-about" onclick="showPage('about')">About</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Search products, services…" id="searchInput" oninput="handleSearch()"/>
+    </div>
+    <button class="cart-icon-btn" onclick="toggleCart()">
+      🛒<span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="btn-post" onclick="openModal()">+ List Yours</button>
+  </div>
+</nav>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div>
+      <div class="hero-tag">🎓 Built for Students, By Students</div>
+      <h1>Your Campus<br><span class="hl">Marketplace</span><br>& Business Hub</h1>
+      <p class="hero-sub">Buy, sell, and discover services from fellow students. Launch your business listing and connect with your campus community — all in one corner.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-main" onclick="showPage('shop')">🛍️ Explore Marketplace</button>
+        <button class="btn-hero-ghost" onclick="showPage('biz')">🏢 Browse Businesses</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num" id="statProducts">0</div><div class="lbl">Products Listed</div></div>
+        <div class="hero-stat"><div class="num" id="statBiz">0</div><div class="lbl">Student Businesses</div></div>
+        <div class="hero-stat"><div class="num" id="statStudents">0</div><div class="lbl">Active Students</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hcard c1">
+        <div class="hcard-label">New Listing</div>
+        <div class="hcard-title">Graphic Design Services</div>
+        <div class="hcard-price">GH₵80 / project</div>
+        <span class="hcard-badge badge-blue">🎨 Creative</span>
+        <div class="hcard-avatar-row">
+          <div class="havatar" style="background:rgba(52,152,219,.2)">K</div>
+          <div class="hcard-meta">Kofi A. · UPSA</div>
+        </div>
+      </div>
+      <div class="hcard c3" style="padding:1rem 1.2rem;background:rgba(255,214,10,.1);border-color:rgba(255,214,10,.25)">
+        <div class="hcard-label" style="color:rgba(255,214,10,.7)">Hot Deal</div>
+        <div class="hcard-title">Calculus Textbook</div>
+        <div class="hcard-price">GH₵45</div>
+        <span class="hcard-badge badge-green">📚 Books</span>
+      </div>
+      <div class="hcard c2">
+        <div class="hcard-label">Featured Business</div>
+        <div class="hcard-title">Ama's Campus Kitchen</div>
+        <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem">Homemade meals & snacks delivered to your hostel</div>
+        <div style="display:flex;gap:.5rem;margin-top:.6rem">
+          <span class="hcard-badge badge-orange">🍜 Food</span>
+          <span class="hcard-badge badge-green">⭐ 4.9</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY PILLS -->
+  <div class="cat-strip" id="homeCats">
+    <div class="cat-pill active" onclick="filterCat('all',this)">🌟 All</div>
+    <div class="cat-pill" onclick="filterCat('books',this)">📚 Books</div>
+    <div class="cat-pill" onclick="filterCat('electronics',this)">💻 Electronics</div>
+    <div class="cat-pill" onclick="filterCat('fashion',this)">👗 Fashion</div>
+    <div class="cat-pill" onclick="filterCat('food',this)">🍱 Food</div>
+    <div class="cat-pill" onclick="filterCat('services',this)">🛠️ Services</div>
+    <div class="cat-pill" onclick="filterCat('stationery',this)">✏️ Stationery</div>
+    <div class="cat-pill" onclick="filterCat('beauty',this)">💄 Beauty</div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Featured <span>Products</span></h2>
+        <p>Trending items from your campus community</p>
+      </div>
+      <button class="see-all" onclick="showPage('shop')">View All →</button>
+    </div>
+    <div class="product-grid" id="homeProductGrid"></div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-strip">
+    <div class="promo-text">
+      <h3>Are you a student entrepreneur? 🚀</h3>
+      <p>List your business for <span>FREE</span> and reach thousands of students on campus. No commission, no hidden fees.</p>
+    </div>
+    <button class="btn-promo" onclick="openModal()">List Your Business →</button>
+  </div>
+
+  <!-- FEATURED BUSINESSES -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Student <span>Businesses</span></h2>
+        <p>Real ventures from real students</p>
+      </div>
+      <button class="see-all" onclick="showPage('biz')">View All →</button>
+    </div>
+    <div class="biz-grid" id="homeBizGrid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <div class="fb-logo">We Corner <div class="dot" style="width:8px;height:8px;background:var(--yellow);border-radius:50%;display:inline-block;margin-left:.2rem"></div></div>
+      <p>The student-first marketplace and business hub. Built to empower campus entrepreneurs and connect communities.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <a onclick="showPage('shop')">Browse Products</a>
+      <a onclick="openModal()">Sell Something</a>
+      <a onclick="showPage('biz')">Find Services</a>
+    </div>
+    <div class="footer-col">
+      <h4>Business</h4>
+      <a onclick="showPage('biz')">Business Directory</a>
+      <a onclick="openModal()">List Your Biz</a>
+      <a onclick="showPage('about')">About We Corner</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Safety Tips</a>
+      <a href="#">Community Rules</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 <strong style="color:var(--yellow)">We Corner</strong> — Made with ❤️ for students in Ghana</p>
+    <p style="font-size:.78rem;color:var(--muted)">Safe. Student-first. Always free to list.</p>
+  </div>
+
+</div><!-- end home -->
+
+<!-- ════════════ SHOP PAGE ════════════ -->
+<div id="page-shop" class="page">
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>🛍️ <span>Marketplace</span></h2>
+        <p>Products and services from students across Ghana</p>
+      </div>
+      <button class="btn-post" onclick="openModal()">+ List a Product</button>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab(this,'all')">All Items</button>
+      <button class="tab-btn" onclick="switchTab(this,'books')">📚 Books</button>
+      <button class="tab-btn" onclick="switchTab(this,'electronics')">💻 Electronics</button>
+      <button class="tab-btn" onclick="switchTab(this,'fashion')">👗 Fashion</button>
+      <button class="tab-btn" onclick="switchTab(this,'food')">🍱 Food</button>
+      <button class="tab-btn" onclick="switchTab(this,'services')">🛠️ Services</button>
+    </div>
+    <div class="product-grid" id="shopProductGrid"></div>
+  </section>
+</div>
+
+<!-- ════════════ BIZ PAGE ════════════ -->
+<div id="page-biz" class="page">
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>🏢 Student <span>Businesses</span></h2>
+        <p>Discover and support campus entrepreneurs</p>
+      </div>
+      <button class="btn-post" onclick="openModal()">+ List Your Business</button>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchBizTab(this,'all')">All</button>
+      <button class="tab-btn" onclick="switchBizTab(this,'food')">🍜 Food & Drinks</button>
+      <button class="tab-btn" onclick="switchBizTab(this,'creative')">🎨 Creative</button>
+      <button class="tab-btn" onclick="switchBizTab(this,'tutoring')">📖 Tutoring</button>
+      <button class="tab-btn" onclick="switchBizTab(this,'tech')">💻 Tech</button>
+      <button class="tab-btn" onclick="switchBizTab(this,'fashion')">👗 Fashion</button>
+    </div>
+    <div class="biz-grid" id="bizPageGrid"></div>
+  </section>
+</div>
+
+<!-- ════════════ ABOUT PAGE ════════════ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-bg"></div>
+    <div style="position:relative;z-index:1">
+      <div class="hero-tag">✦ Our Mission</div>
+      <h1>We Corner is Your <span style="color:var(--yellow)">Corner</span></h1>
+      <p>A platform built by students for students — to buy, sell, discover and grow. No middlemen. No BS. Just campus community.</p>
+    </div>
+  </div>
+
+  <div class="mission-grid">
+    <div class="mission-card">
+      <span class="mc-icon">🛍️</span>
+      <h3>Student Marketplace</h3>
+      <p>Buy and sell second-hand textbooks, electronics, fashion, food and everything in between — within your trusted campus network.</p>
+    </div>
+    <div class="mission-card">
+      <span class="mc-icon">🏢</span>
+      <h3>Business Directory</h3>
+      <p>Every student entrepreneur deserves visibility. We Corner is the go-to directory to discover and support student-run businesses across Ghana.</p>
+    </div>
+    <div class="mission-card">
+      <span class="mc-icon">🤝</span>
+      <h3>Community First</h3>
+      <p>We're not just a marketplace. We're a movement. We believe students are Ghana's next generation of builders, and we're giving them the tools to start.</p>
+    </div>
+    <div class="mission-card">
+      <span class="mc-icon">🔒</span>
+      <h3>Safe Transactions</h3>
+      <p>All listings are verified student accounts. Meet on campus, transact safely. Our community rules protect every member.</p>
+    </div>
+    <div class="mission-card">
+      <span class="mc-icon">🆓</span>
+      <h3>Always Free to List</h3>
+      <p>No listing fees. No commissions. No hidden charges. We Corner will always be free for students to list products and businesses.</p>
+    </div>
+    <div class="mission-card">
+      <span class="mc-icon">🚀</span>
+      <h3>Built to Scale</h3>
+      <p>From a single campus to every university in Ghana — We Corner is designed to grow with the ambitions of every student who signs up.</p>
+    </div>
+  </div>
+
+  <section class="section" style="padding-top:0">
+    <div class="section-head">
+      <div>
+        <h2>Meet the <span>Builders</span></h2>
+        <p>The students who built We Corner</p>
+      </div>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="tc-avatar" style="background:rgba(255,214,10,.15)">👨🏿</div>
+        <div class="tc-name">Dr. Ocran</div>
+        <div class="tc-role">Founder & CEO</div>
+        <div class="tc-school">Bsc Information Technology · UPSA</div>
+      </div>
+      <div class="team-card">
+        <div class="tc-avatar" style="background:rgba(52,152,219,.15)">👩🏾</div>
+        <div class="tc-name">Miss Philipa</div>
+        <div class="tc-role">Product Designer</div>
+        <div class="tc-school">Accounting · UPSA</div>
+      </div>
+      <div class="team-card">
+        <div class="tc-avatar" style="background:rgba(46,204,113,.15)">👨🏽</div>
+        <div class="tc-name">Dr. Francis</div>
+        <div class="tc-role">Lead Developer</div>
+        <div class="tc-school">Computer Eng. · UPSA</div>
+      </div>
+      <div class="team-card">
+        <div class="tc-avatar" style="background:rgba(155,89,182,.15)">👩🏿</div>
+        <div class="tc-name">Miss Rose</div>
+        <div class="tc-role">Community Lead</div>
+        <div class="tc-school">Accounting · UPSA</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="promo-strip" style="margin:0 3rem 4rem">
+    <div class="promo-text">
+      <h3>Ready to Join We Corner?</h3>
+      <p>List your product or business today — it's <span>100% free</span> and takes less than 2 minutes.</p>
+    </div>
+    <button class="btn-promo" onclick="openModal()">Get Started →</button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <div class="fb-logo">We Corner <div class="dot" style="width:8px;height:8px;background:var(--yellow);border-radius:50%;display:inline-block;margin-left:.2rem"></div></div>
+      <p>The student-first marketplace and business hub. Built to empower campus entrepreneurs.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <a onclick="showPage('shop')">Browse Products</a>
+      <a onclick="openModal()">Sell Something</a>
+    </div>
+    <div class="footer-col">
+      <h4>Business</h4>
+      <a onclick="showPage('biz')">Business Directory</a>
+      <a onclick="openModal()">List Your Biz</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Safety Tips</a>
+      <a href="#">Contact Us: 0550899525</a>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 <strong style="color:var(--yellow)">We Corner</strong> — Made with ❤️ for students in Ghana</p>
+  </div>
+</div><!-- end about -->
+
+<!-- ── CART SIDEBAR ── -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cs-head">
+    <h3>🛒 Your Cart</h3>
+    <button class="cs-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cs-body" id="cartBody"></div>
+  <div class="cs-foot" id="cartFoot" style="display:none">
+    <div class="cs-total">
+      <span>Total</span>
+      <span id="cartTotal">GH₵0</span>
+    </div>
+    <button class="checkout-btn" onclick="doCheckout()">Checkout →</button>
+  </div>
+</aside>
+
+<!-- ── POST MODAL ── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>✨ List on We Corner</h3>
+      <button class="cs-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label>Listing Type</label>
+        <div class="listing-type-toggle">
+          <div class="ltype-btn selected" id="lt-product" onclick="selectType('product')">
+            <span class="lt-icon">🛍️</span>
+            <span>Product / Service</span>
+          </div>
+          <div class="ltype-btn" id="lt-business" onclick="selectType('business')">
+            <span class="lt-icon">🏢</span>
+            <span>Business Listing</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Title / Business Name</label>
+        <input type="text" placeholder="e.g. Calculus Textbook 3rd Ed." id="fTitle"/>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea rows="3" placeholder="Describe what you're offering…" id="fDesc"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="fCat">
+            <option value="">Select…</option>
+            <option>📚 Books</option>
+            <option>💻 Electronics</option>
+            <option>👗 Fashion</option>
+            <option>🍱 Food & Drinks</option>
+            <option>🛠️ Services</option>
+            <option>✏️ Stationery</option>
+            <option>💄 Beauty</option>
+            <option>🎨 Creative</option>
+            <option>📖 Tutoring</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Price (GH₵)</label>
+          <input type="number" placeholder="0.00" id="fPrice" min="0"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name" id="fName"/>
+        </div>
+        <div class="form-group">
+          <label>School / Campus</label>
+          <input type="text" placeholder="e.g. KNUST, UG, UCC…" id="fSchool"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Contact (WhatsApp / Phone)</label>
+        <input type="text" placeholder="+233 …" id="fContact"/>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitListing()">🚀 Publish Listing</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA
+═══════════════════════════════════ */
+let PRODUCTS = [
+  {id:1,name:"Engineering Mathematics Textbook",desc:"Stroud 7th edition, very good condition. Used for one semester only.",price:55,oldPrice:80,cat:"books",emoji:"📚",seller:"Kwame A.",school:"KNUST",color:"rgba(52,152,219,.15)",verified:true},
+  {id:2,name:"HP Laptop Charger 65W",desc:"Compatible with HP Pavilion and Envy series. Works perfectly.",price:120,oldPrice:null,cat:"electronics",emoji:"💻",seller:"Ama B.",school:"UG",color:"rgba(46,204,113,.15)",verified:true},
+  {id:3,name:"Graphic Design Service",desc:"Logo, flyers, banners & branding. Turnaround 24–48 hrs. Quality guaranteed.",price:80,oldPrice:null,cat:"services",emoji:"🎨",seller:"Kofi D.",school:"KNUST",color:"rgba(155,89,182,.15)",verified:false},
+  {id:4,name:"Jollof Rice (Takeaway Box)",desc:"Freshly cooked every day from 12pm. Delivery within hostel. Order ahead!",price:25,oldPrice:null,cat:"food",emoji:"🍱",seller:"Efua K.",school:"UCC",color:"rgba(255,107,53,.15)",verified:true},
+  {id:5,name:"Men's Ankara Shirt",desc:"Custom tailored Ankara shirt. Available in M, L, XL. Can customise colour.",price:95,oldPrice:120,cat:"fashion",emoji:"👗",seller:"Nana O.",school:"Legon",color:"rgba(255,214,10,.15)",verified:false},
+  {id:6,name:"Scientific Calculator (Casio FX)",desc:"FX-991ES Plus. Perfect for engineering and science students.",price:75,oldPrice:100,cat:"electronics",emoji:"🔢",seller:"Yaw P.",school:"KNUST",color:"rgba(52,152,219,.15)",verified:true},
+  {id:7,name:"A4 Lecture Note Pads (10 pack)",desc:"Quality lined paper, 80 pages each. Ideal for all students.",price:30,oldPrice:null,cat:"stationery",emoji:"📓",seller:"Akua M.",school:"UG",color:"rgba(46,204,113,.15)",verified:false},
+  {id:8,name:"Hair Braiding Service",desc:"Box braids, knotless, locs & more. Home service available on weekends.",price:150,oldPrice:null,cat:"beauty",emoji:"💇🏾",seller:"Adwoa S.",school:"UCC",color:"rgba(231,76,60,.15)",verified:true},
+];
+
+let BUSINESSES = [
+  {id:1,name:"Ama's Campus Kitchen",handle:"@amaskitchen",desc:"Homemade Ghanaian meals and snacks delivered straight to your hostel door every day.",cover:"🍛",logo:"🍜",tags:["Food","Delivery","Daily"],cat:"food",rating:4.9,reviews:142,followers:380,color:"rgba(255,107,53,.15)"},
+  {id:2,name:"PixelKraft Studios",handle:"@pixelkraft",desc:"Student-run creative studio. Logos, branding, social media graphics, and pitch decks.",cover:"🎨",logo:"✏️",tags:["Design","Branding","Prints"],cat:"creative",rating:4.8,reviews:87,followers:210,color:"rgba(155,89,182,.15)"},
+  {id:3,name:"TechFix Campus",handle:"@techfixgh",desc:"Laptop repairs, phone screen replacements, and software installs. Same-day service.",cover:"🔧",logo:"💻",tags:["Repairs","Tech","Fast"],cat:"tech",rating:4.7,reviews:63,followers:155,color:"rgba(52,152,219,.15)"},
+  {id:4,name:"AfroThreads",handle:"@afrothreads",desc:"Custom Ankara and kente clothing. Traditional meets streetwear. Made-to-measure.",cover:"👗",logo:"🪡",tags:["Fashion","Ankara","Custom"],cat:"fashion",rating:4.9,reviews:201,followers:544,color:"rgba(255,214,10,.15)"},
+  {id:5,name:"StudyBuddy GH",handle:"@studybuddygh",desc:"One-on-one and group tutoring in Maths, Physics, Chemistry and more. Online & in-person.",cover:"📖",logo:"🎓",tags:["Tutoring","Maths","Sciences"],cat:"tutoring",rating:4.6,reviews:38,followers:90,color:"rgba(46,204,113,.15)"},
+  {id:6,name:"Snapshots by Kofi",handle:"@snapshotskofi",desc:"Campus events photography, graduation shoots, content creation for student brands.",cover:"📸",logo:"🤳",tags:["Photography","Events","Content"],cat:"creative",rating:5.0,reviews:55,followers:320,color:"rgba(255,107,53,.15)"},
+];
+
+let cart = [];
+let currentListingType = 'product';
+let currentShopCat = 'all';
+let currentBizCat = 'all';
+
+/* ═══════════════════════════════════
+   PAGE SWITCHING
+═══════════════════════════════════ */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const nb = document.getElementById('nav-' + name);
+  if (nb) nb.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (name === 'shop') renderShopGrid();
+  if (name === 'biz')  renderBizGrid();
+  if (name === 'home') { renderHomeProducts(); renderHomeBiz(); }
+}
+
+/* ═══════════════════════════════════
+   RENDER HELPERS
+═══════════════════════════════════ */
+function productCardHTML(p) {
+  return `<div class="product-card" data-cat="${p.cat}">
+    <div class="pc-img" style="background:${p.color}">
+      <span>${p.emoji}</span>
+      <span class="pc-cat-badge ${catBadgeClass(p.cat)}">${catLabel(p.cat)}</span>
+      <button class="pc-wishlist" onclick="event.stopPropagation();showToast('❤️ Saved to wishlist!')">♡</button>
+    </div>
+    <div class="pc-body">
+      <div class="pc-seller">
+        <div class="seller-dot" style="background:${p.color};font-size:.55rem">${p.seller[0]}</div>
+        <span>${p.seller} · ${p.school}</span>
+        ${p.verified ? '<span class="verified">✓</span>' : ''}
+      </div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-desc">${p.desc}</div>
+      <div class="pc-foot">
+        <div>
+          <span class="pc-price">GH₵${p.price}</span>
+          ${p.oldPrice ? `<span class="old">GH₵${p.oldPrice}</span>` : ''}
+        </div>
+        <button class="add-to-cart" onclick="event.stopPropagation();addToCart(${p.id})">+ Add</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function bizCardHTML(b) {
+  return `<div class="biz-card" data-cat="${b.cat}">
+    <div class="biz-cover" style="background:${b.color}">${b.cover}
+      <div class="biz-logo" style="background:${b.color}">${b.logo}</div>
+    </div>
+    <div class="biz-body">
+      <div class="biz-name">${b.name}</div>
+      <div class="biz-handle">${b.handle}</div>
+      <div class="biz-desc">${b.desc}</div>
+      <div class="biz-tags">${b.tags.map(t=>`<span class="biz-tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="biz-foot">
+      <div class="biz-stats">
+        <div class="biz-stat"><strong>⭐ ${b.rating}</strong>${b.reviews} reviews</div>
+        <div class="biz-stat"><strong>${b.followers}</strong>followers</div>
+      </div>
+      <button class="follow-btn" onclick="event.stopPropagation();this.textContent=this.textContent==='Following ✓'?'Follow':'Following ✓';showToast('👏 Following '+${JSON.stringify(b.name)})">Follow</button>
+    </div>
+  </div>`;
+}
+
+function catBadgeClass(cat){
+  return {books:'badge-blue',electronics:'badge-blue',fashion:'badge-yellow',food:'badge-orange',services:'badge-green',stationery:'badge-blue',beauty:'badge-orange',creative:'badge-green'}[cat]||'badge-blue';
+}
+function catLabel(cat){
+  return {books:'📚 Books',electronics:'💻 Tech',fashion:'👗 Fashion',food:'🍱 Food',services:'🛠️ Service',stationery:'✏️ Stationery',beauty:'💄 Beauty',creative:'🎨 Creative'}[cat]||cat;
+}
+
+function renderHomeProducts() {
+  const el = document.getElementById('homeProductGrid');
+  if (!el) return;
+  const items = currentShopCat === 'all' ? PRODUCTS.slice(0,8) : PRODUCTS.filter(p=>p.cat===currentShopCat).slice(0,8);
+  el.innerHTML = items.map(productCardHTML).join('');
+}
+function renderHomeBiz() {
+  const el = document.getElementById('homeBizGrid');
+  if (!el) return;
+  el.innerHTML = BUSINESSES.slice(0,3).map(bizCardHTML).join('');
+}
+function renderShopGrid() {
+  const el = document.getElementById('shopProductGrid');
+  if (!el) return;
+  const items = currentShopCat === 'all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===currentShopCat);
+  el.innerHTML = items.map(productCardHTML).join('');
+}
+function renderBizGrid() {
+  const el = document.getElementById('bizPageGrid');
+  if (!el) return;
+  const items = currentBizCat === 'all' ? BUSINESSES : BUSINESSES.filter(b=>b.cat===currentBizCat);
+  el.innerHTML = items.map(bizCardHTML).join('');
+}
+
+/* ═══════════════════════════════════
+   FILTERS & TABS
+═══════════════════════════════════ */
+function filterCat(cat, el) {
+  currentShopCat = cat;
+  document.querySelectorAll('#homeCats .cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderHomeProducts();
+}
+function switchTab(el, cat) {
+  currentShopCat = cat;
+  el.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderShopGrid();
+}
+function switchBizTab(el, cat) {
+  currentBizCat = cat;
+  el.closest('.tab-bar').querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderBizGrid();
+}
+function handleSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) { renderHomeProducts(); return; }
+  const results = PRODUCTS.filter(p =>
+    p.name.toLowerCase().includes(q) ||
+    p.desc.toLowerCase().includes(q) ||
+    p.cat.toLowerCase().includes(q)
+  );
+  const el = document.getElementById('homeProductGrid');
+  if (el) el.innerHTML = results.length ? results.map(productCardHTML).join('') : '<p style="color:var(--muted);grid-column:1/-1;padding:2rem 0">No results found. Try a different search.</p>';
+  showPage('home');
+}
+
+/* ═══════════════════════════════════
+   CART
+═══════════════════════════════════ */
+function addToCart(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  const ex = cart.find(x=>x.id===id);
+  if (ex) ex.qty++;
+  else cart.push({...p, qty:1});
+  updateCart();
+  showToast(`🛒 ${p.name.substring(0,25)}… added!`);
+}
+function changeQty(id, d) {
+  const i = cart.find(x=>x.id===id);
+  if (!i) return;
+  i.qty += d;
+  if (i.qty <= 0) cart = cart.filter(x=>x.id!==id);
+  updateCart();
+}
+function updateCart() {
+  const total = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartBadge').textContent = total;
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if (!cart.length) {
+    body.innerHTML = `<div class="cs-empty"><div class="ce-icon">🛒</div><p>Your cart is empty.<br>Find something awesome!</p></div>`;
+    foot.style.display = 'none';
+    return;
+  }
+  foot.style.display = 'block';
+  body.innerHTML = cart.map(item => `
+    <div class="cs-item">
+      <div class="cs-item-thumb" style="background:${item.color}">${item.emoji}</div>
+      <div class="cs-item-info">
+        <h4>${item.name.substring(0,30)}${item.name.length>30?'…':''}</h4>
+        <span>${item.seller} · ${item.school}</span>
+      </div>
+      <div class="cs-item-right">
+        <span class="cs-price">GH₵${(item.price*item.qty).toFixed(0)}</span>
+        <div class="qty-row">
+          <button class="qty-b" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-n">${item.qty}</span>
+          <button class="qty-b" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+  const sum = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  document.getElementById('cartTotal').textContent = `GH₵${sum.toFixed(0)}`;
+}
+function toggleCart() {
+  document.getElementById('overlay').classList.toggle('open');
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+function doCheckout() {
+  const sum = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  alert(`🎉 Order Placed!\n\nTotal: GH₵${sum.toFixed(0)}\n\nSellers have been notified. Connect via WhatsApp to arrange pickup.\n\nThank you for shopping on We Corner! 🙌`);
+  cart = [];
+  updateCart();
+  toggleCart();
+}
+
+/* ═══════════════════════════════════
+   MODAL
+═══════════════════════════════════ */
+function openModal() { document.getElementById('modalOverlay').classList.add('open') }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open') }
+function selectType(t) {
+  currentListingType = t;
+  document.querySelectorAll('.ltype-btn').forEach(b=>b.classList.remove('selected'));
+  document.getElementById('lt-'+t).classList.add('selected');
+}
+function submitListing() {
+  const title = document.getElementById('fTitle').value.trim();
+  const desc = document.getElementById('fDesc').value.trim();
+  const price = parseFloat(document.getElementById('fPrice').value);
+  const name = document.getElementById('fName').value.trim();
+  const school = document.getElementById('fSchool').value.trim();
+  const cat = document.getElementById('fCat').value;
+  if (!title || !desc || !name || !school || !cat || isNaN(price)) {
+    showToast('⚠️ Please fill all required fields'); return;
+  }
+  const catMap = {'📚 Books':'books','💻 Electronics':'electronics','👗 Fashion':'fashion','🍱 Food & Drinks':'food','🛠️ Services':'services','✏️ Stationery':'stationery','💄 Beauty':'beauty','🎨 Creative':'creative','📖 Tutoring':'tutoring'};
+  const catKey = catMap[cat] || 'services';
+  const emojis = {books:'📚',electronics:'💻',fashion:'👗',food:'🍱',services:'🛠️',stationery:'📓',beauty:'💄',creative:'🎨',tutoring:'📖'};
+  const colors = ['rgba(52,152,219,.15)','rgba(46,204,113,.15)','rgba(155,89,182,.15)','rgba(255,107,53,.15)','rgba(255,214,10,.15)','rgba(231,76,60,.15)'];
+  const newId = PRODUCTS.length + 1;
+  PRODUCTS.push({
+    id: newId,
+    name: title, desc, price,
+    oldPrice: null, cat: catKey,
+    emoji: emojis[catKey] || '📦',
+    seller: name, school,
+    color: colors[Math.floor(Math.random()*colors.length)],
+    verified: false
+  });
+  closeModal();
+  showToast(`🚀 "${title.substring(0,20)}…" listed successfully!`);
+  ['fTitle','fDesc','fPrice','fName','fSchool','fContact'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('fCat').value='';
+  renderHomeProducts();
+  renderShopGrid();
+}
+
+/* ═══════════════════════════════════
+   TOAST
+═══════════════════════════════════ */
+let toastT;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ═══════════════════════════════════
+   STAT COUNTER ANIMATION
+═══════════════════════════════════ */
+function animateCount(id, target, prefix='') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let start = 0;
+  const step = Math.ceil(target / 60);
+  const t = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.textContent = prefix + start.toLocaleString() + (start >= 1000 ? '' : '');
+    if (start >= target) clearInterval(t);
+  }, 20);
+}
+
+/* ═══════════════════════════════════
+   INIT
+═══════════════════════════════════ */
+renderHomeProducts();
+renderHomeBiz();
+updateCart();
+setTimeout(() => {
+  animateCount('statProducts', 248);
+  animateCount('statBiz', 64);
+  animateCount('statStudents', 1830);
+}, 400);
+</script>
+</body>
+</html>
